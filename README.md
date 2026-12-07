@@ -122,6 +122,26 @@ class MainActivity : AppCompatActivity() {
 ```
 
 
+## 🔒 JS 브리지 허용 origin 설정 (addAllow)
+
+플러그인(`McWebPlugin`)은 `androidx.webkit`의 `addWebMessageListener`로 등록되며, **`addAllow()`로 허용한 origin의 페이지에만** JS 객체가 주입됩니다.
+JS 호출 방식(`플러그인이름.postMessage(...)`)은 기존과 동일합니다.
+
+```kotlin
+webView.addAllow("https://example.com")      // 호스트
+webView.addAllow("*.example.com")            // 하위 도메인 (스킴 생략 시 https, example.com 자체는 제외)
+webView.addAllow("http://192.168.0.6:3000")  // 포트 지정
+webView.onUnsupported = { /* WebView 업데이트 안내 */ }
+
+// 반드시 addAllow() 이후, loadUrl() 이전에 호출
+webView.addPlugin(plugin)
+webView.loadUrl(url)
+```
+
+* `addAllow()`를 하나도 호출하지 않으면 플러그인이 등록되지 않습니다.
+* WebView가 `WEB_MESSAGE_LISTENER`를 지원하지 않으면 `onUnsupported`가 호출됩니다.
+* 플러그인 함수 안에서 `currentOrigin`, `currentIsMainFrame`으로 호출한 프레임의 origin을 확인할 수 있습니다. (함수 시작 시 동기적으로 읽어 지역 변수에 복사해서 사용하세요.)
+
 ## 📚 McWebview의 자동 설정 목록
 McWebview는 표준 웹뷰의 초기화 시 다음의 핵심 설정을 자동으로 적용합니다.
 

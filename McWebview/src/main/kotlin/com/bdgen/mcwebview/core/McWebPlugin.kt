@@ -1,9 +1,9 @@
 package com.bdgen.mcwebview.core
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.util.Base64
 import android.util.Log
-import android.webkit.JavascriptInterface
 import com.bdgen.mcwebview.result.McWebFailure
 import com.google.gson.Gson
 
@@ -83,11 +83,23 @@ abstract class McWebPlugin() {
         }
     }
 
-    @JavascriptInterface
-    fun postMessage(message: String?) {
-        Handler(Looper.getMainLooper()).post {
-            Log.d("sumer", "[post message]  message >>> $message")
-            messageHandlers( message)
+    /** 현재 처리 중인 메시지의 호출자 origin. exec() 안에서 "동기적으로" 읽어 지역 변수에 복사해서 사용할 것 (코루틴 이후에는 null) */
+    var currentOrigin: Uri? = null
+        private set
+    /** 현재 처리 중인 메시지가 메인 프레임에서 왔는지 여부 */
+    var currentIsMainFrame: Boolean? = null
+        private set
+
+    /** McWebView.addPlugin() 의 WebMessageListener 가 메인 스레드에서 호출 */
+    fun onWebMessage(message: String?, origin: Uri?, isMainFrame: Boolean) {
+        Log.d("sumer", "[post message] origin=$origin main=$isMainFrame message >>> $message")
+        currentOrigin = origin
+        currentIsMainFrame = isMainFrame
+        try {
+            messageHandlers(message)
+        } finally {
+            currentOrigin = null
+            currentIsMainFrame = null
         }
     }
 
