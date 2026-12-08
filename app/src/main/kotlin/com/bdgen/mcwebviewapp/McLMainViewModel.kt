@@ -49,7 +49,7 @@ class McLMainViewModel : McLViewModel<McLMainActivity, McLMainViewModel.McLMainV
     }
 
     override fun onCleared() {
-        Log.d(this.javaClass.simpleName, "WebView 리소스를 해제.")
+       // Log.d(this.javaClass.simpleName, "WebView 리소스를 해제.")
         this.webView?.destroy()
         this.webView = null
         super.onCleared()

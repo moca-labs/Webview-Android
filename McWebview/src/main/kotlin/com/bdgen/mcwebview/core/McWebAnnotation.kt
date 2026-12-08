@@ -13,7 +13,7 @@ annotation class McWebMethod (val name: String = "") // 선택적으로 함수�
 
 object McFunctionRegistrar {
     fun registerFunctions(plugin: McWebPlugin): HashMap<String, McWebFunction> {
-        Log.d("McFunctionRegistrar", "Starting function registration for plugin: ${plugin::class.simpleName}")
+        //Log.d("McFunctionRegistrar", "Starting function registration for plugin: ${plugin::class.simpleName}")
 
         val registeredFunctions = HashMap<String, McWebFunction>()
 
@@ -46,7 +46,7 @@ object McFunctionRegistrar {
                             if(valueParameters.isEmpty()){
                                 kFunction.callBy(callArguments)
                             } else {
-                                Log.d("McFunctionRegistrar", "Not all parameters for ${kFunction.name} were present in params, but attempting call (likely optional params).")
+                               // Log.d("McFunctionRegistrar", "Not all parameters for ${kFunction.name} were present in params, but attempting call (likely optional params).")
                                 try {
                                     kFunction.callBy(callArguments) // 선택적 파라미터에 의존
                                 } catch (e: Exception) {
@@ -63,10 +63,10 @@ object McFunctionRegistrar {
 
                 val webFunction = McWebFunction(functionName, functionLambda)
                 registeredFunctions[functionName] = webFunction // 로컬 맵에 추가
-                Log.d("McFunctionRegistrar", "Registered function: $functionName (from method ${kFunction.name}) for plugin ${plugin::class.simpleName}")
+                //Log.d("McFunctionRegistrar", "Registered function: $functionName (from method ${kFunction.name}) for plugin ${plugin::class.simpleName}")
             }
         }
-        Log.d("McFunctionRegistrar", "Finished function registration for plugin ${plugin::class.simpleName}. Total functions: ${registeredFunctions.size}")
+        //Log.d("McFunctionRegistrar", "Finished function registration for plugin ${plugin::class.simpleName}. Total functions: ${registeredFunctions.size}")
         return registeredFunctions
     }
 

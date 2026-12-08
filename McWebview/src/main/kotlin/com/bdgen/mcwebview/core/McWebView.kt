@@ -83,8 +83,6 @@ class McWebView : WebView {
     }
 
     fun loadDefaultConfig() {
-
-        Log.d("sumer", "loadDefaultConfig")
         this.loadConfig()
         this.clearCache(true)
         // 쿠키 지울 경우 로직 만들것!!
@@ -99,18 +97,18 @@ class McWebView : WebView {
      */
     @SuppressLint("RequiresFeature")
     fun addPlugin(plugin: McWebPlugin) {
-        Log.d("sumer", "addPlugin : ${plugin.name} addr: $plugin")
+        //Log.d("sumer", "addPlugin : ${plugin.name} addr: $plugin")
         plugin.webView = this
         this.plugins[plugin.name] = plugin
 
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
-            Log.e("sumer", "WEB_MESSAGE_LISTENER 미지원 WebView: ${plugin.name} 등록 불가")
+            //Log.e("sumer", "WEB_MESSAGE_LISTENER 미지원 WebView: ${plugin.name} 등록 불가")
             onUnsupported?.invoke()
             return
         }
 
         if (allows.isEmpty()) {
-            Log.e("sumer", "addAllow() 로 허용 origin 을 먼저 지정해야 합니다: ${plugin.name} 등록 안 함")
+            //Log.e("sumer", "addAllow() 로 허용 origin 을 먼저 지정해야 합니다: ${plugin.name} 등록 안 함")
             return
         }
 
@@ -120,12 +118,12 @@ class McWebView : WebView {
             WebViewCompat.addWebMessageListener(this, plugin.name, allows.toSet())
             { _, message, sourceOrigin, isMainFrame, _ -> plugin.onWebMessage(message.data, sourceOrigin, isMainFrame) }
         } catch (e: IllegalArgumentException) {
-            Log.e("sumer", "addWebMessageListener 규칙 오류: $allows", e)
+            //Log.e("sumer", "addWebMessageListener 규칙 오류: $allows", e)
         }
     }
 
     fun addScheme(scheme: McScheme) {
-        Log.d("sumer", "addScheme : ${scheme.name} addr: $scheme")
+        //Log.d("sumer", "addScheme : ${scheme.name} addr: $scheme")
 //        plugin.webView = this
         this.schemes[scheme.name] = scheme
     }
@@ -148,7 +146,7 @@ class McWebView : WebView {
             rule == "*" || rule.contains("://") -> rule
             else -> "https://$rule"
         }.trimEnd('/')
-        Log.d("sumer", "addAllow : $normalized")
+        //Log.d("sumer", "addAllow : $normalized")
         this.allows.add(normalized)
     }
 }

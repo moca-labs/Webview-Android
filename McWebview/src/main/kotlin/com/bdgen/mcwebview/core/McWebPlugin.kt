@@ -92,7 +92,7 @@ abstract class McWebPlugin() {
 
     /** McWebView.addPlugin() 의 WebMessageListener 가 메인 스레드에서 호출 */
     fun onWebMessage(message: String?, origin: Uri?, isMainFrame: Boolean) {
-        Log.d("sumer", "[post message] origin=$origin main=$isMainFrame message >>> $message")
+        //Log.d("sumer", "[post message] origin=$origin main=$isMainFrame message >>> $message")
         currentOrigin = origin
         currentIsMainFrame = isMainFrame
         try {

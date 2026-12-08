@@ -22,21 +22,18 @@ class McCommonPlugin(val listener: McCommonListener) : McWebPlugin() {
 
     @McWebMethod
     fun closeApp(callbackId: String) { // I/F 네이밍 변경
-        Log.d(this.name, "onClose")
         listener.onClose()
         sendResult(McResponseStatus.success, callbackId, null)
     }
 
     @McWebMethod
     fun loadUrl(callbackId: String, url: String) {
-        Log.d(this.name, "loadUrl  >> $url")
         webView.loadUrl(url)
         sendResult(McResponseStatus.success, callbackId, null)
     }
 
     @McWebMethod
     fun loadUrlForBrowser(callbackId: String, url: String) {
-        Log.d(this.name, "loadUrlForBrowser  >> $url")
         listener.onLoadBrowser(url)
         sendResult(McResponseStatus.success, callbackId, null)
     }
@@ -44,7 +41,6 @@ class McCommonPlugin(val listener: McCommonListener) : McWebPlugin() {
     @McWebMethod
     fun getProperty(callbackId: String, key:String) {
         McPreference.init(listener.getContext())
-        Log.d(this.name, "getProperty ")
         var value = ""
         CoroutineScope(Dispatchers.Main).launch {
             withContext(Dispatchers.IO) {
@@ -56,7 +52,6 @@ class McCommonPlugin(val listener: McCommonListener) : McWebPlugin() {
 
     @McWebMethod
     fun setProperty(callbackId: String, key:String, value:String) {
-        Log.d(this.name, "setProperty ")
         McPreference.init(listener.getContext())
         CoroutineScope(Dispatchers.Main).launch {
             withContext(Dispatchers.IO) {
