@@ -8,6 +8,7 @@ import android.webkit.JsResult
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
+import com.bdgen.mcwebview.BuildConfig
 
 class McWebChromeClient() : WebChromeClient() {
 
@@ -118,23 +119,29 @@ class McWebChromeClient() : WebChromeClient() {
     }
 
     override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
-        Log.d("McWebview", "[" + consoleMessage.lineNumber() + " : " + consoleMessage.sourceId() + "]")
-        Log.d("McWebview", consoleMessage.message())
-        Log.d("McWebview", "============================")
+        if (BuildConfig.DEBUG) {
+            Log.d("McWebview", "[" + consoleMessage.lineNumber() + " : " + consoleMessage.sourceId() + "]")
+            Log.d("McWebview", consoleMessage.message())
+            Log.d("McWebview", "============================")
+        }
         return super.onConsoleMessage(consoleMessage)
     }
 
     override fun onJsPrompt(view: WebView?, url: String?, message: String, defaultValue: String?, result: JsPromptResult?): Boolean
     {
-        Log.d("MwWebview", "[$url]")
-        Log.d("MwWebview", message)
-        Log.d("MwWebview", "============================")
+        if (BuildConfig.DEBUG) {
+            Log.d("MwWebview", "[$url]")
+            Log.d("MwWebview", message)
+            Log.d("MwWebview", "============================")
+        }
         return super.onJsPrompt(view, url, message, defaultValue, result)
     }
 
     override fun onJsBeforeUnload(view: WebView?, url: String?, message: String?, result: JsResult?): Boolean
     {
-        Log.d("MwWebview", "새로고침을 시도함: $message")
+        if (BuildConfig.DEBUG) {
+            Log.d("MwWebview", "새로고침을 시도함: $message")
+        }
         result?.cancel()
         return true
     }

@@ -73,6 +73,7 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.tink.android)
+    implementation(libs.androidx.webkit)
     implementation(kotlin("reflect"))
     implementation(libs.gson)
 }

@@ -81,12 +81,10 @@ class McWebViewClient: WebViewClient {
             if (savedCookie != null) cookieManager.setCookie(url, savedCookie)
         }
 
-        Log.d("McWebView", "url : " + url)
+//        Log.d("McWebView", "url : $url")
 
         val webview = view as McWebView
-        val scheme = url.toUri().scheme
-        if(scheme == null) return false
-        webview.schemes.get(scheme)?.let {
+        webview.getScheme(url.toUri().scheme)?.let {
             return it.action(view, url.toUri())
         }
 

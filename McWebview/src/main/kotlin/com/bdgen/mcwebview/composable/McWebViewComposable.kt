@@ -27,7 +27,7 @@ fun McWebView(modifier: Modifier = Modifier, onCreated:((McWebView) -> Unit)? = 
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                Log.d("DarkAngel", "init webview")
+                //Log.d("DarkAngel", "init webview")
                 initialize()
                 onCreated?.invoke(this)
                 if(onDownload != null) setDownloadListener(onDownload)
