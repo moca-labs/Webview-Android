@@ -137,14 +137,14 @@ class McWebChromeClient() : WebChromeClient() {
         return super.onJsPrompt(view, url, message, defaultValue, result)
     }
 
-    override fun onJsBeforeUnload(view: WebView?, url: String?, message: String?, result: JsResult?): Boolean
-    {
-        if (BuildConfig.DEBUG) {
-            Log.d("MwWebview", "새로고침을 시도함: $message")
-        }
-        result?.cancel()
-        return true
-    }
+//    override fun onJsBeforeUnload(view: WebView?, url: String?, message: String?, result: JsResult?): Boolean
+//    {
+//        if (BuildConfig.DEBUG) {
+//            Log.d("MwWebview", "새로고침을 시도함: $message")
+//        }
+//        result?.cancel()
+//        return true
+//    }
 
 
 
